@@ -16,13 +16,6 @@
   - Büyüme: haftalık oluşturulup indirilen PDF sayısı
   - Kalite: (onaylanan soru ÷ toplam üretilen soru) × 100
 
-## Çalıştırma
-
-Proje tek bir `index.html` dosyasından oluşur; kurulum gerekmez.
-
-- Dosyayı tarayıcıda açın ya da GitHub Pages ile yayınlayın (*Settings → Pages → Deploy from a branch*).
-- PDF çıktısı için [html2pdf.js](https://github.com/eKoopmans/html2pdf.js) CDN üzerinden yüklenir; internet bağlantısı gerekir.
-
 ### Claude dışında çalıştırırken
 
 Prototip ilk olarak Claude artifact'ı olarak yayınlandı. Yapay zekâ ile soru üretimi ve hesaba bağlı kayıt, Claude'un sayfaya sağladığı yetenekleri kullanır. Sayfa GitHub Pages'te veya yerelde açıldığında:
