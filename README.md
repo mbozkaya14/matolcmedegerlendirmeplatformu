@@ -16,9 +16,7 @@
   - Büyüme: haftalık oluşturulup indirilen PDF sayısı
   - Kalite: (onaylanan soru ÷ toplam üretilen soru) × 100
 
-### Claude dışında çalıştırırken
-
-Prototip ilk olarak Claude artifact'ı olarak yayınlandı. Yapay zekâ ile soru üretimi ve hesaba bağlı kayıt, Claude'un sayfaya sağladığı yetenekleri kullanır. Sayfa GitHub Pages'te veya yerelde açıldığında:
+Yapay zekâ ile soru üretimi ve hesaba bağlı kayıt, Claude'un sayfaya sağladığı yetenekleri kullanır. Sayfa GitHub Pages'te veya yerelde açıldığında:
 
 | Özellik | Claude içinde | GitHub Pages / yerel |
 |---|---|---|
