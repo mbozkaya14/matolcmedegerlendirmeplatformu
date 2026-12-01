@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlkokul Matematik Ölçme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool for primary school maths teachers: calm, practical, school-like
+   IDEA a printed A4 worksheet on the teacher's desk, marked with blue ink and a red correcting pen
+   PICTURE the live A4 paper itself: 10 questions, pending ones highlighted in pencil yellow
+   COLOUR white ground, pencil yellow band, ink blue leads, red pen marks rejections
+   TYPE Baloo 2 titles, Nunito interface, Andika (literacy font) on the paper
+   LAYOUT controls column left, paper right; on phones controls then paper, one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1530);--ink:light-dark(#151a2d,#eef1fb);--mut:light-dark(#545c78,#a9b2d4);--blue:light-dark(#1d3fc4,#93a9ff);--blue2:light-dark(#e9eeff,#1c2a66);--pen:light-dark(#cc1f35,#ff7383);--pen2:light-dark(#ffe8eb,#4a1620);--yel:#ffd23f;--yel2:light-dark(#fff5cc,#3b3213);--pan:light-dark(#f4f5f9,#161e3d);--line:light-dark(#d7dbe8,#2c365f);--desk:light-dark(#e6e9f4,#0a0f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;font-weight:700}
+h1{font-size:clamp(30px,4vw,40px)}
+h2{font-size:24px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-weight:700;font-size:14px}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.top{background:var(--yel);color:#151a2d;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:20px;line-height:1.1}
+.brand small{display:block;font:600 13px Nunito,sans-serif}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#151a2d;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover{background:rgba(0,0,0,.08)}
+nav a[aria-current=page]{background:#151a2d;color:var(--yel)}
+.cnt{background:#cc1f35;color:#fff;border-radius:999px;font-size:13px;padding:0 7px;line-height:20px}
+main{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+[hidden]{display:none!important}
+.lead{color:var(--mut);margin-top:8px;max-width:60ch}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed;color:inherit;border-color:var(--line)}
+.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0f1530)}
+.pri:hover{color:light-dark(#fff,#0f1530);filter:brightness(1.1)}
+.pri:disabled{background:var(--blue);color:light-dark(#fff,#0f1530)}
+.big{width:100%;font-size:17px;min-height:50px}
+.sm{min-height:38px;padding:5px 11px;font-size:14px}
+.okb{border-color:var(--blue);color:var(--blue)}
+.okb:hover{background:var(--blue2)}
+.nob{border-color:var(--pen);color:var(--pen)}
+.nob:hover{background:var(--pen2);color:var(--pen);border-color:var(--pen)}
+.build{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+@media(max-width:900px){.build{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px}
+.ctl{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-height:42px;font-weight:800;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 54px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.rw.hd{font-size:13px;font-weight:800;color:var(--mut);border:0;padding:0}
+.rw.hd span:not(:first-child){text-align:center}
+.rw input{text-align:center;padding:6px 2px}
+.kn{font-weight:800;line-height:1.2}
+.kn small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
+.x{border:0;background:none;font-size:22px;color:var(--mut);cursor:pointer;min-height:40px;border-radius:8px}
+.x:hover{color:var(--pen);background:var(--pen2)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.tot{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-top:12px;font-size:15px}
+.tot .bad{color:var(--pen)}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin-top:6px}
+.split i{display:block}
+.d1{background:light-dark(#9db0f5,#5068c9)}.d2{background:light-dark(#5574e6,#7890f0)}.d3{background:light-dark(#1a2f8f,#c3d0ff)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:currentColor}
+.legend .l1::before{background:light-dark(#9db0f5,#5068c9)}.legend .l2::before{background:light-dark(#5574e6,#7890f0)}.legend .l3::before{background:light-dark(#1a2f8f,#c3d0ff)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
+.chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}
+.rub{font-size:14px;display:grid;gap:8px;margin-top:6px}
+.rub b{display:inline-block;min-width:44px}
+.ai{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--blue2)}
+.ai.off{background:var(--pen2)}
+.desk{background:var(--desk);border-radius:16px;padding:clamp(10px,2.4vw,26px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 auto 14px;max-width:794px}
+.prog{font-weight:800}
+.prog small{display:block;font-weight:600;color:var(--mut);font-size:14px}
+.paper{background:#fff;color:#141414;font-family:Andika,Nunito,sans-serif;max-width:794px;margin:0 auto;padding:clamp(18px,4.5vw,42px) clamp(14px,5vw,48px);border-radius:3px;box-shadow:0 1px 0 #c5cadf,0 14px 30px -18px rgba(15,25,80,.5)}
+.ph{border-bottom:2px solid #141414;padding-bottom:10px;margin-bottom:8px;text-align:center}
+.ph h2{font-family:Andika,sans-serif;font-size:20px;letter-spacing:0;line-height:1.25}
+.ph p{font-size:14px;margin-top:4px;color:#333}
+.fields{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:6px 16px;font-size:14px;margin-top:12px;text-align:left}
+.fields span{border-bottom:1px dotted #444;padding-bottom:2px}
+.qs{list-style:none;margin:0;padding:0}
+.q{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 8px;padding:12px 8px;border-radius:8px;border-bottom:1px solid #eceef4;break-inside:avoid;page-break-inside:avoid}
+.qn{font-weight:700;font-size:16px}
+.stem{font-size:16px;line-height:1.45}
+.opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:6px;font-size:16px}
+.opts b{margin-right:4px}
+.open{margin-top:10px;border-bottom:1px dotted #555;height:26px}
+.meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:600 13px Nunito,sans-serif;color:#4a5170}
+.dif{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#1d3fc4}
+.dif i{display:inline-block;width:6px;height:12px;border-radius:2px;background:#d4dbf5}
+.dif i.on{background:#1d3fc4}
+.why{font-style:italic}
+.qbar{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-family:Nunito,sans-serif;color:#151a2d}
+.qbar .btn{background:#fff;color:#151a2d;border-color:#cfd4e6}
+.qbar .okb{border-color:#1d3fc4;color:#1d3fc4}
+.qbar .nob{border-color:#cc1f35;color:#cc1f35}
+.qbar .nob:hover{background:#ffe8eb}
+.q.pending{background:#fff5cc;box-shadow:inset 4px 0 0 #e8b400}
+.q.gen,.q.err,.q.empty{background:#f4f5fa}
+.q.gen .stem{color:#59607a}
+.q.err .stem{color:#cc1f35}
+.badge{font:800 12px Nunito,sans-serif;padding:2px 8px;border-radius:999px;background:#ffd23f;color:#151a2d}
+.dots::after{content:"";display:inline-block;width:14px;height:14px;border:2px solid #1d3fc4;border-right-color:transparent;border-radius:50%;margin-left:8px;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dots::after{animation:none}}
+.reasons{display:flex;flex-wrap:wrap;gap:6px}
+.pf{display:flex;justify-content:space-between;margin-top:16px;font-size:14px}
+.emptyp{padding:60px 10px;text-align:center;color:#59607a;font-family:Nunito,sans-serif}
+.print{box-shadow:none;border-radius:0;max-width:none;width:794px;padding:40px 48px}
+.print .meta,.print .qbar{display:none}
+.print .q{background:none!important;box-shadow:none!important}
+.keyt{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.keyt th,.keyt td{border-bottom:1px solid #ccd;padding:7px 6px;text-align:left}
+.ph2{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.form .full{grid-column:1/-1}
+@media(max-width:700px){.form{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.card .opts{font-size:15px}
+.card .opts .c{color:var(--blue);font-weight:800}
+.cmeta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mut);align-items:center}
+.src{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--pan);border:1px solid var(--line);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.cand{border:2px dashed #e8b400;background:var(--yel2);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.fig{font:700 clamp(48px,8vw,72px)/1 "Baloo 2",sans-serif;color:var(--blue);margin-top:10px}
+.fx{font-size:14px;color:var(--mut);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.wk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;margin-top:16px;align-items:end}
+.wc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px}
+.wc i{display:block;width:70%;max-width:36px;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px}
+.wc .v{font-weight:800}
+.wc .l{color:var(--mut);white-space:nowrap;font-size:12px;margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.nums div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+.nums b{display:block;font:700 26px "Baloo 2",sans-serif}
+.nums span{font-size:13px;color:var(--mut)}
+.hb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:8px;font-size:15px}
+.hb .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--pen)}
+.hb b{text-align:right}
+.rlist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.rlist li{border-left:3px solid var(--pen);padding-left:10px}
+.rlist small{color:var(--mut);display:block}
+.foot{color:var(--mut);font-size:13px;padding:0 max(4vw,16px) 24px;max-width:1320px;margin:0 auto}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#151a2d;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);z-index:9;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#toast button{background:none;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer}
+@media(max-width:600px){.top{padding-block:8px}nav{margin-left:0}nav a{padding:8px 11px}.fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields span:first-child{grid-column:1/-1}.q{grid-template-columns:24px minmax(0,1fr);padding:10px 4px}.hb{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.5em}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="3" y="2" width="28" height="34" rx="3" fill="#fff" stroke="#151a2d" stroke-width="2"/><path d="M8 11h18M8 17h18M8 23h12" stroke="#1d3fc4" stroke-width="2.2" stroke-linecap="round"/><path d="M21 27l4 4 9-11" fill="none" stroke="#cc1f35" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>İlkokul Matematik Ölçme<small>Soru havuzu, değerlendirme ve AI destekli benzer soru</small></div>
+  </div>
+  <nav aria-label="Bölümler">
+    <a href="#olustur" id="n-olustur">Değerlendirme <span class="cnt" id="pcount" hidden></span></a>
+    <a href="#havuz" id="n-havuz">Soru havuzu</a>
+    <a href="#olcutler" id="n-olcutler">Ölçütler</a>
+  </nav>
+</header>
+<main>
+  <section class="view" id="v-olustur"></section>
+  <section class="view" id="v-havuz" hidden></section>
+  <section class="view" id="v-olcutler" hidden></section>
+</main>
+<p class="foot"><span id="sync">Yükleniyor…</span> Tema adları Türkiye Yüzyılı Maarif Modeli (2024) İlkokul Matematik programından; konu alt başlıkları öneri niteliğindedir. Başlangıçtaki 3. sınıf soruları örnektir.</p>
+<div id="toast" hidden role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const DN=['','Kolay','Orta','Zor'];
+const LET='ABCD';
+const REASONS=['Fazla kolay','Fazla zor','Kapsam dışı','İşlem/cevap hatası','Anlatım belirsiz'];
+const SN='Sayılar ve Nicelikler',IC='İşlemlerden Cebirsel Düşünmeye',NG='Nesnelerin Geometrisi',VA='Veriye Dayalı Araştırma';
+const CAT={
+1:[[SN,["20'ye kadar sayılar","100'e kadar sayılar","Sayıları karşılaştırma ve sıralama"]],[IC,['Toplama','Çıkarma','Örüntüler']],[NG,['Geometrik şekiller','Uzunluk ölçme','Paralarımız','Zaman ölçme']],[VA,['Basit tablo ve grafikler']]],
+2:[[SN,["100'e kadar sayılar ve basamak değeri",'Ritmik sayma','Kesirler: bütün, yarım, çeyrek']],[IC,['Toplama','Çıkarma','Çarpma','Bölme','Örüntüler']],[NG,['Geometrik şekil ve cisimler','Uzunluk ölçme','Paralarımız','Zaman ölçme']],[VA,['Tablo ve grafikler']]],
+3:[[SN,['Üç basamaklı sayılar','Ritmik sayma ve sıralama','Kesirler']],[IC,['Toplama','Çıkarma','Çarpma','Bölme','Örüntüler']],[NG,['Geometrik şekiller','Uzunluk ölçme','Zaman ölçme','Paralarımız','Tartma']],[VA,['Çetele ve sıklık tablosu','Şekil ve sütun grafiği']]],
+4:[[SN,['Dört ve beş basamaklı sayılar','Kesirler','Kesirlerde toplama ve çıkarma']],[IC,['Toplama ve çıkarma','Çarpma','Bölme','Örüntüler']],[NG,['Açılar ve çokgenler','Uzunluk ve çevre','Alan','Zaman ve tartma']],['Olayların Olasılığı ve Veriye Dayalı Araştırma',['Sütun grafiği','Olasılık: kesin, olası, imkânsız']]]};
+const RANGE={1:"100'e kadar doğal sayılar (çoğunlukla 20'ye kadar)",2:"100'e kadar doğal sayılar",3:"1000'e kadar doğal sayılar",4:"10 000'e kadar doğal sayılar (gerekirse beş basamaklı)"};
+const nopt=g=>g==4?4:3;
+const temaOf=(g,k)=>(CAT[g].find(([,ks])=>ks.includes(k))||['Diğer'])[0];
+const S3=(k,d,stem,opts,ans,why)=>({g:3,t:temaOf(3,k),k,d,stem,opts,ans,at:'',why,src:'ornek'});
+const SEEDS=[
+S3('Toplama',1,'345 + 132 işleminin sonucu kaçtır?',['467','477','577'],1,'Eldesiz, tek adımlı toplama'),
+S3('Toplama',1,'Bir sınıfta 14 kız ve 15 erkek öğrenci vardır. Sınıfta toplam kaç öğrenci vardır?',['29','19','28'],0,'Tek adım, küçük sayılar'),
+S3('Toplama',2,'Ayşe 268 sayfalık bir kitabın önce 175 sayfasını, ertesi gün 48 sayfasını okudu. Ayşe toplam kaç sayfa okudu?',['213','316','223'],2,'Eldeli toplama, gereksiz bilgi (268) var'),
+S3('Toplama',3,'Bir fırında sabah 186 ekmek satıldı. Öğlen, sabahkinden 57 fazla ekmek satıldı. Sabah ve öğlen toplam kaç ekmek satıldı?',['429','243','419'],0,'İki adım, “fazla” ilişkisini yorumlama'),
+S3('Çarpma',1,'6 × 4 işleminin sonucu kaçtır?',['20','24','28'],1,'Çarpım tablosundan doğrudan bilgi'),
+S3('Çarpma',1,'Her birinde 5 kalem olan 3 kutuda toplam kaç kalem vardır?',['8','20','15'],2,'Tek adımlı, tanıdık bağlam'),
+S3('Çarpma',2,'23 × 3 işleminin sonucu kaçtır?',['69','66','26'],0,'İki basamaklıyı bir basamaklıyla çarpma'),
+S3('Çarpma',3,'Bir kırtasiyeci her birinde 12 defter olan 4 koli aldı. Bu defterlerden 9 tanesini sattı. Kırtasiyecide kaç defter kaldı?',['48','39','57'],1,'Çarpma ve çıkarma, iki adım'),
+S3('Kesirler',1,'Bir pizza 4 eş parçaya bölündü. Bir parça, pizzanın ne kadarıdır?',['Yarımı','Çeyreği','Tamamı'],1,'Bütün-parça ilişkisini doğrudan tanıma'),
+S3('Kesirler',2,'12 cevizin 1/3’ü kaç cevizdir?',['4','3','9'],0,'Bir çokluğun birim kesir kadarını bulma'),
+S3('Kesirler',2,'1/2, 1/4 ve 1/3 kesirlerinden en büyüğü hangisidir?',['1/4','1/3','1/2'],2,'Birim kesirleri karşılaştırma'),
+S3('Kesirler',3,'Elif 20 bilyesinin 1/4’ünü kardeşine verdi. Elif’in kaç bilyesi kaldı?',['5','15','16'],1,'Birim kesir kadarını bulup kalanı hesaplama'),
+S3('Zaman ölçme',1,'1 saat kaç dakikadır?',['30','100','60'],2,'Doğrudan bilgi'),
+S3('Zaman ölçme',2,'Ders saat 09.40’ta başladı ve 40 dakika sürdü. Ders saat kaçta bitti?',['10.20','10.40','09.80'],0,'Saat geçişi olan süre hesabı'),
+S3('Zaman ölçme',3,'Mert 2 saat 15 dakika kitap okudu. Mert kaç dakika kitap okudu?',['215','120','135'],2,'Saat-dakika dönüşümü ve toplama')];
+const defState=()=>({pool:SEEDS.map(s=>({...s,id:uid(),ts:Date.now()})),ev:{gen:0,ok:0,no:[],pdf:[]},b:{g:3,school:'Atatürk İlkokulu',cls:'3/A',auto:true,usePool:true,key:true,rows:[{k:'Toplama',e:0,m:0,h:0},{k:'Çarpma',e:0,m:0,h:0},{k:'Kesirler',e:0,m:0,h:0},{k:'Zaman ölçme',e:0,m:0,h:0}],slots:[]}});
+const LS='ilkokul-mat-olcme-v1';
+let S, docRef=null, sample=null, dl=null, aiState='wait';
+const F={g:'',k:'',d:'',s:'',add:false};
+const cand={};
+let lastDel=null;
+
+function normalize(x){const d=defState();if(!x||!Array.isArray(x.pool))return d;x.ev={...d.ev,...(x.ev||{})};x.b={...d.b,...(x.b||{})};x.b.slots=(x.b.slots||[]).map(s=>s.st=='gen'?{...s,st:'empty'}:s);return x}
+try{S=normalize(JSON.parse(localStorage.getItem(LS)))}catch{S=defState()}
+
+/* ---------- distribution ---------- */
+function autoDist(){const rs=S.b.rows;if(!rs.length)return;const tot=S.b.g==1?[4,4,2]:[3,4,3];rs.forEach(r=>{r.e=r.m=r.h=0});let i=0;['e','m','h'].forEach((key,j)=>{for(let c=0;c<tot[j];c++){rs[i%rs.length][key]++;i++}})}
+const total=()=>S.b.rows.reduce((a,r)=>a+(+r.e)+(+r.m)+(+r.h),0);
+function plan(){const out=[];S.b.rows.forEach(r=>[[1,'e'],[2,'m'],[3,'h']].forEach(([d,key])=>{for(let i=0;i<(+r[key]||0);i++)out.push({k:r.k,d})}));return out.sort((a,b)=>a.d-b.d)}
+const getQ=s=>s.qid?S.pool.find(q=>q.id==s.qid):s.q;
+const inUse=()=>new Set(S.b.slots.map(s=>s.qid).filter(Boolean));
+function fillFromPool(){const used=new Set();S.b.slots=plan().map(p=>{const q=S.b.usePool&&S.pool.find(q=>q.g==S.b.g&&q.k==p.k&&q.d==p.d&&!used.has(q.id));if(q){used.add(q.id);return{id:uid(),k:p.k,d:p.d,qid:q.id,st:'ok'}}return{id:uid(),k:p.k,d:p.d,st:'empty'}})}
+if(S.b.auto&&total()!==10)autoDist();
+if(!S.b.slots.length&&total()==10)fillFromPool();
+
+/* ---------- AI ---------- */
+function promptFor(o){
+  const mc=o.like?o.like.opts.length>0:true,n=o.n||1;
+  const L=['Türkiye’de ilkokul matematik öğretmenleri için ölçme-değerlendirme sorusu yazıyorsun.',
+  `Öğretim programı: Türkiye Yüzyılı Maarif Modeli (2024) İlkokul Matematik. Sınıf: ${o.g}. sınıf. Tema: ${temaOf(o.g,o.k)}. Konu: ${o.k}.`,
+  `İstenen zorluk: ${DN[o.d].toUpperCase()}.`,
+  'Zorluk ölçütleri (bunlara sıkı uy):\n- Kolay: tek adımlı işlem ya da doğrudan bilgi; sınıf düzeyinin küçük sayıları; kısa ve tanıdık bağlam.\n- Orta: iki adım ya da günlük yaşam bağlamı; eldeli/onluk bozmalı işlem veya bir birim dönüşümü.\n- Zor: en az iki adımlı problem; ilişkiyi yorumlama (“…fazla”, “…eksik”, ters düşünme) ya da gereksiz bilgiyi ayıklama; sınıf düzeyinin üst sayı aralığı. Yine de sınıf kapsamını aşma.',
+  `Sayı aralığı: ${RANGE[o.g]}. Bu sınıfın programında olmayan kavram, gösterim veya işlem kullanma.`,
+  mc?`Soru tipi: çoktan seçmeli, tam ${nopt(o.g)} seçenek, tek doğru cevap. Çeldiriciler bu yaştaki öğrencilerin yaygın hatalarından gelsin (eldeyi unutma, yanlış işlemi seçme, ara sonucu cevap sanma gibi).`:'Soru tipi: açık uçlu; "secenekler" boş dizi olsun, doğru cevabı "cevap" alanına yaz.',
+  'Dil: 7-10 yaş okuma düzeyine uygun, kısa ve açık cümleler; Türkçe isimler; olumsuz soru kökü kullanma. Şekil, tablo veya görsel gerektiren soru yazma.'];
+  if(o.like)L.push(`Şu soruya BENZER, aynı beceriyi ölçen ama sayıları ve bağlamı farklı ${n>1?n+' soru':'bir soru'} yaz; zorluk yukarıda istenen düzeyde olsun:\n"${o.like.stem}"`);
+  else{const ex=S.pool.filter(q=>q.g==o.g&&q.k==o.k).slice(-3);if(ex.length)L.push('Öğretmenin onayladığı örnek sorular (tarz için):\n'+ex.map(q=>`- (${DN[q.d]}) ${q.stem}`).join('\n'))}
+  const rej=S.ev.no.filter(r=>r.g==o.g&&r.k==o.k).slice(-6);
+  if(rej.length)L.push('Öğretmen bu konuda şu soruları reddetti; aynı hataya düşme:\n'+rej.map(r=>`- "${r.stem}" (${DN[r.d]} istenmişti; gerekçe: ${r.r})`).join('\n'));
+  if(o.avoid&&o.avoid.length)L.push('Şu sorulardan farklı olsun:\n'+o.avoid.map(s=>'- '+s).join('\n'));
+  L.push('Yazdıktan sonra işlemleri tek tek kontrol et; doğru cevabın gerçekten doğru ve tek olduğundan emin ol.');
+  L.push(`Yalnızca şu biçimde JSON döndür, başka metin yazma:\n{"sorular":[{"soru":"…","secenekler":["…"],"dogru":0,"cevap":"…","gerekce":"Sorunun neden ${DN[o.d].toLowerCase()} olduğu, en çok 10 kelime"}]}\n"sorular" dizisinde tam ${n} soru olsun. "dogru", doğru seçeneğin 0'dan başlayan sırasıdır.`);
+  return L.join('\n\n');
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mkQ(o,x){
+  if(!x||!x.soru)return null;
+  let opts=Array.isArray(x.secenekler)?x.secenekler.map(s=>String(s).trim()).filter(Boolean):[];
+  let ans=Number.isInteger(x.dogru)?x.dogru:-1,at='';
+  if(opts.length>=2&&ans>=0&&ans<opts.length){const c=opts[ans];opts=shuffle(opts);ans=opts.indexOf(c)}else{opts=[];ans=-1;at=String(x.cevap??'')}
+  return{id:uid(),g:o.g,t:temaOf(o.g,o.k),k:o.k,d:o.d,stem:String(x.soru).trim(),opts,ans,at,why:String(x.gerekce||'').trim(),src:'ai',ts:Date.now()};
+}
+async function generate(o){
+  if(!sample)throw{code:'none'};
+  let r;
+  try{r=await sample(promptFor(o),{modelTier:'default'})}catch(e){if(e&&e.code=='not_granted'){aiState='off';sample=null}throw e}
+  const t=String(r&&r.text||''),a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a<0||b<a)throw new Error('Yanıt okunamadı');
+  const j=JSON.parse(t.slice(a,b+1));
+  const qs=(Array.isArray(j.sorular)?j.sorular:[]).map(x=>mkQ(o,x)).filter(Boolean);
+  if(!qs.length)throw new Error('Soru gelmedi');
+  S.ev.gen+=qs.length;
+  return qs;
+}
+function errMsg(e){const c=e&&e.code;if(c=='none')return 'Yapay zekâ bu görünümde kullanılamıyor';if(c=='not_granted')return 'Yapay zekâ izni verilmedi';if(c=='rate_limited')return 'Çok sık istek; biraz sonra tekrar deneyin';return (e&&e.message)||'Bilinmeyen hata'}
+const stemsIn=k=>S.b.slots.filter(s=>s.k==k).map(getQ).filter(Boolean).map(q=>q.stem);
+async function runLimited(jobs,n){let i=0;const w=async()=>{while(i<jobs.length){const j=jobs[i++];await j()}};await Promise.all(Array.from({length:Math.min(n,jobs.length)},w))}
+async function genSlots(list){
+  const groups={};list.forEach(s=>{(groups[s.k+'|'+s.d]=groups[s.k+'|'+s.d]||[]).push(s);s.st='gen';s.rej=false});render();
+  await runLimited(Object.values(groups).map(gs=>async()=>{
+    const s0=gs[0];
+    try{const qs=await generate({g:S.b.g,k:s0.k,d:s0.d,n:gs.length,like:s0.like,avoid:stemsIn(s0.k)});gs.forEach((s,i)=>{if(qs[i]){s.q=qs[i];s.st='pending'}else{s.st='err';s.err='Eksik soru geldi'}})}
+    catch(e){gs.forEach(s=>{s.st='err';s.err=errMsg(e)})}
+    render();save();
+  }),3);
+}
+
+/* ---------- persistence ---------- */
+let saveT=null,saving=false,dirty=false;
+const setSync=t=>{$('#sync').textContent=t+'.'};
+function save(){dirty=true;clearTimeout(saveT);saveT=setTimeout(flush,900)}
+async function flush(){
+  if(saving){saveT=setTimeout(flush,600);return}
+  if(!dirty)return;dirty=false;
+  const data=JSON.parse(JSON.stringify({pool:S.pool,ev:S.ev,b:S.b}));
+  data.ev.no=data.ev.no.slice(-200);data.ev.pdf=data.ev.pdf.slice(-500);
+  if(docRef){saving=true;try{await docRef.set(data);setSync('Hesabınıza kaydedildi')}catch(e){setSync('Kaydedilemedi ('+((e&&e.code)||'hata')+')')}saving=false}
+  else{try{localStorage.setItem(LS,JSON.stringify(data));setSync('Bu tarayıcıda saklanıyor')}catch{setSync('Bu oturumda saklanıyor')}}
+}
+
+/* ---------- toast ---------- */
+let toastT=null;
+function toast(msg,undo){const t=$('#toast');t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button data-act="undo">Geri al</button>':'');t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},undo?6000:3500)}
+
+/* ---------- rendering ---------- */
+const difHTML=d=>`<span class="dif">${[1,2,3].map(i=>`<i class="${i<=d?'on':''}"></i>`).join('')} ${DN[d]}</span>`;
+function optsHTML(q,mark){
+  if(!q.opts.length)return '<div class="open" aria-hidden="true"></div>'+(mark&&q.at?`<div class="cmeta">Cevap: ${esc(q.at)}</div>`:'');
+  return '<div class="opts">'+q.opts.map((o,i)=>`<span class="${mark&&i==q.ans?'c':''}"><b>${LET[i]})</b>${esc(o)}</span>`).join('')+'</div>';
+}
+function slotHTML(s,i){
+  const q=getQ(s),n=`<span class="qn">${i+1}.</span>`;
+  const meta=`<div class="meta">${difHTML(s.d)}<span>${esc(s.k)}</span>`;
+  if(s.st=='gen')return `<li class="q gen">${n}<div class="stem dots">Yapay zekâ ${DN[s.d].toLowerCase()} düzeyde soru yazıyor</div>${meta}</div></li>`;
+  if(s.st=='err'||s.st=='empty'||!q){
+    const alt=altFor(s);
+    return `<li class="q ${s.st=='err'?'err':'empty'}">${n}<div class="stem">${s.st=='err'?'Üretilemedi: '+esc(s.err):'Bu yuva için havuzda uygun soru yok.'}</div>${meta}</div><div class="qbar"><button class="btn sm pri" data-act="regen" data-s="${s.id}">AI ile üret</button>${alt?`<button class="btn sm" data-act="swap" data-s="${s.id}">Havuzdan seç</button>`:''}</div></li>`;
+  }
+  let bar='';
+  if(s.st=='pending'){
+    bar=s.rej?`<div class="qbar"><span style="font-weight:800">Ret gerekçesi:</span><div class="reasons">${REASONS.map(r=>`<button class="btn sm nob" data-act="rej" data-s="${s.id}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div><button class="btn sm" data-act="rejx" data-s="${s.id}">Vazgeç</button></div>`
+    :`<div class="qbar"><button class="btn sm okb" data-act="ok" data-s="${s.id}">✓ Onayla, havuza ekle</button><button class="btn sm nob" data-act="rejo" data-s="${s.id}">Reddet</button>${s.prev?`<button class="btn sm" data-act="back" data-s="${s.id}">Eskisine dön</button>`:''}</div>`;
+  }else{
+    bar=`<div class="qbar"><button class="btn sm" data-act="like" data-s="${s.id}">Benzerini üret</button>${altFor(s)?`<button class="btn sm" data-act="swap" data-s="${s.id}">Havuzdan değiştir</button>`:''}</div>`;
+  }
+  return `<li class="q ${s.st=='pending'?'pending':''}">${n}<div><div class="stem">${esc(q.stem)}</div>${optsHTML(q)}</div>${meta}${s.st=='pending'?'<span class="badge">Onay bekliyor</span>':''}${q.why?`<span class="why">${esc(q.why)}</span>`:''}</div>${bar}</li>`;
+}
+function altFor(s){const u=inUse();return S.pool.find(q=>q.g==S.b.g&&q.k==s.k&&q.d==s.d&&!u.has(q.id))}
+function paperHead(){const ks=[...new Set(S.b.slots.map(s=>s.k))];return `<header class="ph"><h2>${esc(S.b.school)} ${esc(S.b.cls)} Sınıfı Matematik Değerlendirmesi</h2><p>${esc(ks.join(', '))}</p><div class="fields"><span>Adı Soyadı:</span><span>No:</span><span>Tarih:</span></div></header>`}
+function paperHTML(){
+  if(!S.b.slots.length)return `<div class="emptyp"><h2 style="font-family:Nunito">Kâğıt boş</h2><p>Soldan konuları ve zorluk dağılımını seçip “Soruları hazırla”ya basın.</p></div>`;
+  return paperHead()+'<ol class="qs">'+S.b.slots.map(slotHTML).join('')+'</ol><div class="pf"><span>Her soru 10 puandır.</span><span>Puan: ……</span></div>';
+}
+function keyHTML(){return `<header class="ph"><h2>Cevap anahtarı</h2><p>${esc(S.b.school)} ${esc(S.b.cls)}</p></header><table class="keyt"><thead><tr><th>No</th><th>Konu</th><th>Zorluk</th><th>Cevap</th></tr></thead><tbody>${S.b.slots.map((s,i)=>{const q=getQ(s);return `<tr><td>${i+1}</td><td>${esc(s.k)}</td><td>${DN[s.d]}</td><td>${q?(q.opts.length?LET[q.ans]+') '+esc(q.opts[q.ans]):esc(q.at||'—')):'—'}</td></tr>`}).join('')}</tbody></table>`}
+function konuOptions(g,sel,exclude){return CAT[g].map(([t,ks])=>`<optgroup label="${esc(t)}">${ks.filter(k=>!(exclude||[]).includes(k)).map(k=>`<option ${k==sel?'selected':''}>${esc(k)}</option>`).join('')}</optgroup>`).join('')}
+
+function renderBuild(){
+  const b=S.b,tot=total(),c=[0,0,0];b.rows.forEach(r=>{c[0]+=+r.e;c[1]+=+r.m;c[2]+=+r.h});
+  const sl=b.slots,ok=sl.filter(s=>s.st=='ok').length,pend=sl.filter(s=>s.st=='pending').length,busy=sl.some(s=>s.st=='gen');
+  const ready=sl.length==10&&ok==10;
+  const used=b.rows.map(r=>r.k);
+  const aiTxt=aiState=='on'?'Yapay zekâ bağlı: havuzda olmayan sorular otomatik üretilir, siz onaylarsınız.':aiState=='wait'?'Yapay zekâ bağlantısı kontrol ediliyor…':'Yapay zekâ bu görünümde kapalı: yalnızca havuzdaki onaylı sorular kullanılır.';
+  $('#v-olustur').innerHTML=`<div class="build">
+  <div class="panel ctl">
+    <div><h1>Değerlendirme oluştur</h1><p class="lead">Konuları ve kolay-orta-zor dağılımını seçin. Eksik soruları yapay zekâ yazar, siz onaylar ya da gerekçeyle reddedersiniz.</p></div>
+    <label>Sınıf<select id="bg">${[1,2,3,4].map(g=>`<option value="${g}" ${g==b.g?'selected':''}>${g}. sınıf</option>`).join('')}</select></label>
+    <div class="two"><label>Okul<input id="bschool" value="${esc(b.school)}"></label><label>Şube<input id="bcls" value="${esc(b.cls)}"></label></div>
+    <div>
+      <h3 style="margin-top:4px">Konular ve zorluk dağılımı</h3>
+      <div class="seg" role="group" aria-label="Dağılım"><button data-act="auto" aria-pressed="${b.auto}">Otomatik öneri</button><button data-act="manual" aria-pressed="${!b.auto}">Elle ayarla</button></div>
+      <div style="margin-top:10px"><div class="rw hd"><span>Konu</span><span>Kolay</span><span>Orta</span><span>Zor</span><span></span></div>
+      ${b.rows.map((r,i)=>`<div class="rw"><span class="kn">${esc(r.k)}<small>${esc(temaOf(b.g,r.k))}</small></span>${['e','m','h'].map((key,j)=>`<input type="number" min="0" max="10" inputmode="numeric" id="r${i}${key}" data-row="${i}" data-key="${key}" value="${r[key]}" aria-label="${esc(r.k)} ${DN[j+1]}">`).join('')}<button class="x" data-act="delrow" data-i="${i}" aria-label="${esc(r.k)} konusunu çıkar">×</button></div>`).join('')||'<p class="lead">Henüz konu yok.</p>'}
+      </div>
+      <div class="add"><select id="addk" aria-label="Eklenecek konu">${konuOptions(b.g,'',used)}</select><button class="btn" data-act="addrow">Ekle</button></div>
+      <div class="tot"><span>Toplam soru</span><span class="${tot==10?'':'bad'}">${tot} / 10</span></div>
+      <div class="split" aria-hidden="true">${c.map((v,j)=>`<i class="d${j+1}" style="width:${tot?v/Math.max(tot,10)*100:0}%"></i>`).join('')}</div>
+      <div class="legend"><span class="l1">Kolay ${c[0]}</span><span class="l2">Orta ${c[1]}</span><span class="l3">Zor ${c[2]}</span></div>
+      ${b.auto?`<p class="lead" style="font-size:14px">Öneri: ${b.g==1?'4 kolay, 4 orta, 2 zor':'3 kolay, 4 orta, 3 zor'}; konulara sırayla dağıtılır. Bir sayıyı değiştirirseniz elle ayara geçilir.</p>`:''}
+    </div>
+    <label class="chk"><input type="checkbox" id="bpool" ${b.usePool?'checked':''}> Önce havuzdaki onaylı soruları kullan</label>
+    <label class="chk"><input type="checkbox" id="bkey" ${b.key?'checked':''}> PDF’e cevap anahtarı sayfası ekle</label>
+    <button class="btn pri big" data-act="prep" ${tot!=10||busy?'disabled':''}>${tot!=10?'Toplam 10 soru olmalı':'Soruları hazırla'}</button>
+    <p class="ai ${aiState=='on'?'':'off'}">${aiTxt}</p>
+    <details><summary>Zorluk nasıl ayarlanıyor?</summary><div class="rub">
+      <p><b>Kolay</b> Tek adım ya da doğrudan bilgi, sınıfın küçük sayıları, tanıdık bağlam.</p>
+      <p><b>Orta</b> İki adım ya da günlük yaşam bağlamı; eldeli/onluk bozmalı işlem veya birim dönüşümü.</p>
+      <p><b>Zor</b> Çok adımlı problem, ilişkiyi yorumlama ya da gereksiz bilgiyi ayıklama; sınıfın üst sayı aralığı.</p>
+      <p>Her soruya sınıf düzeyi, sayı aralığı (${esc(RANGE[b.g])}) ve tema kapsamı birlikte verilir. Reddettiğiniz sorular gerekçesiyle sonraki üretimlere geri bildirim olarak eklenir.</p></div></details>
+  </div>
+  <div class="desk">
+    <div class="bar"><div class="prog">${sl.length?`${ok} / ${sl.length} soru onaylı`:'Henüz soru yok'}<small>${pend?pend+' soru onayınızı bekliyor':busy?'Sorular yazılıyor':ready?'Kâğıt yazdırmaya hazır':sl.length?'Boş yuvaları doldurun':'Soruları hazırlayın'}</small></div>
+    <button class="btn pri" data-act="pdf" ${ready?'':'disabled'}>PDF olarak indir (A4)</button></div>
+    <div class="paper" id="paper">${paperHTML()}</div>
+  </div></div>`;
+}
+
+function renderPool(){
+  const g=F.g,list=S.pool.filter(q=>(!g||q.g==g)&&(!F.k||q.k==F.k)&&(!F.d||q.d==F.d)&&(!F.s||q.stem.toLocaleLowerCase('tr').includes(F.s.toLocaleLowerCase('tr')))).slice().reverse();
+  const srcN={ornek:'Örnek',ogretmen:'Öğretmen',ai:'AI, onaylı'};
+  const ag=+(F.ag||S.b.g);
+  $('#v-havuz').innerHTML=`<div class="ph2"><div><h1>Soru havuzu</h1><p class="lead">${S.pool.length} onaylı soru. Her sorudan daha kolay, benzer ya da daha zor bir varyasyon üretebilirsiniz.</p></div><button class="btn pri" data-act="addopen">${F.add?'Formu kapat':'Soru ekle'}</button></div>
+  ${F.add?`<form class="panel form" id="addf">
+    <label>Sınıf<select id="ag">${[1,2,3,4].map(x=>`<option value="${x}" ${x==ag?'selected':''}>${x}. sınıf</option>`).join('')}</select></label>
+    <label>Konu<select id="ak">${konuOptions(ag,F.ak)}</select></label>
+    <label>Zorluk<select id="ad">${[1,2,3].map(d=>`<option value="${d}" ${d==(F.ad||2)?'selected':''}>${DN[d]}</option>`).join('')}</select></label>
+    <label class="full">Soru kökü<textarea id="astem" required placeholder="Örn. Bir kutuda 36 kalem var. …"></textarea></label>
+    <label class="full">Seçenekler (her satıra bir seçenek; açık uçlu soru için boş bırakın)<textarea id="aopts"></textarea></label>
+    <label>Doğru seçenek<select id="aans">${[0,1,2,3].map(i=>`<option value="${i}">${LET[i]}</option>`).join('')}</select></label>
+    <label>Cevap (açık uçlu ise)<input id="aat"></label>
+    <div style="display:flex;align-items:end"><button class="btn pri" style="width:100%" type="submit">Havuza ekle</button></div>
+  </form>`:''}
+  <div class="filters">
+    <label>Sınıf<select id="fg"><option value="">Tümü</option>${[1,2,3,4].map(x=>`<option value="${x}" ${x==g?'selected':''}>${x}. sınıf</option>`).join('')}</select></label>
+    <label>Konu<select id="fk"><option value="">Tümü</option>${g?konuOptions(g,F.k):''}</select></label>
+    <label>Zorluk<select id="fd"><option value="">Tümü</option>${[1,2,3].map(d=>`<option value="${d}" ${d==F.d?'selected':''}>${DN[d]}</option>`).join('')}</select></label>
+    <label>Ara<input id="fs" type="search" value="${esc(F.s)}" placeholder="Soru metninde ara"></label>
+  </div>
+  <div class="cards">${list.length?list.map(q=>{const c=cand[q.id];return `<article class="card">
+    <div class="cmeta"><span>${q.g}. sınıf, ${esc(q.k)}</span>${difHTML(q.d).replace('class="dif"','class="dif" style="color:var(--blue)"')}<span class="src">${srcN[q.src]||'Öğretmen'}</span></div>
+    <div class="stem">${esc(q.stem)}</div>${optsHTML(q,true)}
+    ${q.why?`<div class="cmeta why">${esc(q.why)}</div>`:''}
+    <div class="acts"><button class="btn sm" data-act="pv" data-q="${q.id}" data-dd="-1" ${q.d==1?'disabled':''}>Kolaylaştır</button><button class="btn sm" data-act="pv" data-q="${q.id}" data-dd="0">Benzerini üret</button><button class="btn sm" data-act="pv" data-q="${q.id}" data-dd="1" ${q.d==3?'disabled':''}>Zorlaştır</button><button class="btn sm nob" data-act="del" data-q="${q.id}">Sil</button></div>
+    ${c?candHTML(q,c):''}</article>`}).join(''):'<p class="lead">Bu filtreye uyan soru yok.</p>'}</div>`;
+}
+function candHTML(q,c){
+  if(c.st=='gen')return `<div class="cand"><div class="dots">${DN[c.d]} varyasyon yazılıyor</div></div>`;
+  if(c.st=='err')return `<div class="cand"><div style="color:var(--pen);font-weight:700">Üretilemedi: ${esc(c.err)}</div><div class="acts"><button class="btn sm" data-act="pv" data-q="${q.id}" data-dd="${c.d-q.d}">Tekrar dene</button><button class="btn sm" data-act="cx" data-q="${q.id}">Kapat</button></div></div>`;
+  const n=c.q;
+  return `<div class="cand"><div class="cmeta"><span class="badge">Onay bekliyor</span>${difHTML(n.d)}${n.why?`<span class="why">${esc(n.why)}</span>`:''}</div><div class="stem">${esc(n.stem)}</div>${optsHTML(n,true)}
+  ${c.rej?`<div class="acts"><span style="font-weight:800;align-self:center">Ret gerekçesi:</span>${REASONS.map(r=>`<button class="btn sm nob" data-act="crej" data-q="${q.id}" data-r="${esc(r)}">${esc(r)}</button>`).join('')}<button class="btn sm" data-act="crejx" data-q="${q.id}">Vazgeç</button></div>`
+  :`<div class="acts"><button class="btn sm okb" data-act="cok" data-q="${q.id}">✓ Onayla, havuza ekle</button><button class="btn sm nob" data-act="crejo" data-q="${q.id}">Reddet</button></div>`}</div>`;
+}
+
+function weeks(){const now=new Date(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()-(d.getDay()+6)%7);const out=[];for(let i=7;i>=0;i--){const s=new Date(d);s.setDate(d.getDate()-7*i);const e=new Date(s);e.setDate(s.getDate()+7);out.push({s,c:S.ev.pdf.filter(t=>t>=+s&&t<+e).length})}return out}
+function renderMetrics(){
+  const ev=S.ev,w=weeks(),mx=Math.max(1,...w.map(x=>x.c)),no=ev.no.length,rate=ev.gen?Math.round(ev.ok/ev.gen*100):null;
+  const rc=REASONS.map(r=>[r,ev.no.filter(x=>x.r==r).length]),rm=Math.max(1,...rc.map(x=>x[1]));
+  $('#v-olcutler').innerHTML=`<h1>Başarı ölçütleri</h1><p class="lead">Ekipte kararlaştırılan iki ölçüt: kullanımı gösteren haftalık PDF sayısı ve yapay zekâ kalitesini gösteren onay oranı.</p>
+  <div class="mgrid">
+    <section class="panel"><h2>Büyüme: haftalık PDF</h2><div class="fig">${w[7].c}</div><p>Bu hafta oluşturulup indirilen değerlendirme</p>
+      <div class="wk">${w.map(x=>`<div class="wc"><span class="v">${x.c||''}</span><i style="height:${x.c/mx*100}px"></i><span class="l">${x.s.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</span></div>`).join('')}</div>
+      <p class="fx">Ölçüt: haftada başarıyla oluşturulup PDF olarak indirilen test sayısı. Son 8 hafta, haftalar pazartesi başlar.</p></section>
+    <section class="panel"><h2>Kalite: onay oranı</h2><div class="fig">${rate==null?'—':'%'+rate}</div><p>${rate==null?'Yapay zekâ henüz soru üretmedi':'Üretilen soruların öğretmence onaylanan payı'}</p>
+      <div class="nums"><div><b>${ev.gen}</b><span>Üretilen</span></div><div><b>${ev.ok}</b><span>Onaylanan</span></div><div><b>${no}</b><span>Reddedilen</span></div></div>
+      <p class="fx">Ölçüt: (onaylanan soru ÷ toplam üretilen soru) × 100. Henüz karar verilmemiş sorular paydada sayılır.</p></section>
+  </div>
+  <section class="panel" style="margin-top:20px"><h2>Ret gerekçeleri</h2><p class="lead">Bu kayıtlar aynı sınıf ve konudaki sonraki üretimlere “şu hatayı yapma” notu olarak gönderilir.</p>
+    ${rc.map(([r,n])=>`<div class="hb"><span>${esc(r)}</span><span class="t"><i style="width:${n/rm*100}%"></i></span><b>${n}</b></div>`).join('')}
+    ${no?`<ul class="rlist">${ev.no.slice(-5).reverse().map(x=>`<li>${esc(x.stem)}<small>${x.g}. sınıf, ${esc(x.k)}, ${DN[x.d]} istendi: ${esc(x.r)}</small></li>`).join('')}</ul>`:'<p class="lead">Henüz reddedilen soru yok.</p>'}
+  </section>`;
+}
+
+function view(){const h=location.hash.slice(1);return ['olustur','havuz','olcutler'].includes(h)?h:'olustur'}
+function render(){
+  const v=view();
+  ['olustur','havuz','olcutler'].forEach(x=>{$('#v-'+x).hidden=x!=v;const a=$('#n-'+x);if(x==v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const p=S.b.slots.filter(s=>s.st=='pending').length,pc=$('#pcount');pc.hidden=!p;pc.textContent=p;
+  if(v=='olustur')renderBuild();else if(v=='havuz')renderPool();else renderMetrics();
+}
+
+/* ---------- actions ---------- */
+const slot=id=>S.b.slots.find(s=>s.id==id);
+function logRej(q,r){S.ev.no.push({r,g:q.g,k:q.k,d:q.d,stem:q.stem,ts:Date.now()})}
+function approve(q){q.src='ai';q.ts=Date.now();S.pool.push(q);S.ev.ok++}
+async function poolVariant(q,dd){
+  const d=Math.min(3,Math.max(1,q.d+dd));cand[q.id]={st:'gen',d};render();
+  try{const [n]=await generate({g:q.g,k:q.k,d,n:1,like:q,avoid:[q.stem]});cand[q.id]={st:'pending',d,q:n}}
+  catch(e){cand[q.id]={st:'err',d,err:errMsg(e)}}
+  render();save();
+}
+async function exportPdf(btn){
+  if(!window.html2pdf){toast('PDF aracı yüklenemedi; sayfayı yenileyin');return}
+  btn.disabled=true;btn.textContent='PDF hazırlanıyor…';
+  const box=document.createElement('div');box.style.cssText='position:absolute;left:-12000px;top:0;width:794px;background:#fff';
+  box.innerHTML=`<div class="paper print">${paperHTML()}</div>`+(S.b.key?`<div class="html2pdf__page-break"></div><div class="paper print">${keyHTML()}</div>`:'');
+  document.body.appendChild(box);
+  try{
+    const blob=await html2pdf().set({margin:[6,0,6,0],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:'.q'}}).from(box).outputPdf('blob');
+    const name=('matematik-'+S.b.cls+'-'+new Date().toISOString().slice(0,10)).replace(/[^\wçğıöşüÇĞİÖŞÜ.-]+/g,'-')+'.pdf';
+    if(dl)await dl.save({filename:name,data:blob});
+    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+    S.ev.pdf.push(Date.now());save();toast('PDF kaydedildi; haftalık ölçüte eklendi');
+  }catch(e){toast(e&&e.code=='declined'?'İndirme iptal edildi':'PDF oluşturulamadı: '+((e&&(e.message||e.code))||'hata'))}
+  finally{box.remove();render()}
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,s=b.dataset.s?slot(b.dataset.s):null,B=S.b;
+  if(a=='auto'){B.auto=true;autoDist();render();save()}
+  else if(a=='manual'){B.auto=false;render();save()}
+  else if(a=='delrow'){B.rows.splice(+b.dataset.i,1);if(B.auto)autoDist();render();save()}
+  else if(a=='addrow'){const k=$('#addk').value;if(k&&!B.rows.some(r=>r.k==k)){B.rows.push({k,e:0,m:0,h:0});if(B.auto)autoDist();render();save()}}
+  else if(a=='prep'){fillFromPool();const miss=B.slots.filter(x=>x.st=='empty');render();save();if(miss.length){if(sample)genSlots(miss);else toast(miss.length+' yuva için havuzda soru yok; yapay zekâ kapalı')}}
+  else if(a=='ok'&&s){approve(s.q);s.qid=s.q.id;delete s.q;delete s.prev;delete s.like;s.st='ok';render();save();toast('Soru onaylandı ve havuza eklendi')}
+  else if(a=='rejo'&&s){s.rej=true;render()}
+  else if(a=='rejx'&&s){s.rej=false;render()}
+  else if(a=='rej'&&s){logRej(s.q,b.dataset.r);delete s.q;render();save();toast('Gerekçe kaydedildi; yeni soru yazılıyor');genSlots([s])}
+  else if(a=='back'&&s){s.qid=s.prev;delete s.prev;delete s.q;delete s.like;s.st='ok';render();save()}
+  else if(a=='like'&&s){const q=getQ(s);s.prev=s.qid;s.qid=null;s.like={stem:q.stem,opts:q.opts};genSlots([s])}
+  else if(a=='swap'&&s){const q=altFor(s);if(q){s.qid=q.id;delete s.q;s.st='ok';render();save()}}
+  else if(a=='regen'&&s){genSlots([s])}
+  else if(a=='pdf')exportPdf(b);
+  else if(a=='addopen'){F.add=!F.add;render()}
+  else if(a=='pv'){const q=S.pool.find(x=>x.id==b.dataset.q);if(q)poolVariant(q,+b.dataset.dd)}
+  else if(a=='cx'){delete cand[b.dataset.q];render()}
+  else if(a=='cok'){const c=cand[b.dataset.q];const i=S.pool.findIndex(x=>x.id==b.dataset.q);approve(c.q);S.pool.splice(S.pool.length-1,1);S.pool.splice(i+1,0,c.q);delete cand[b.dataset.q];render();save();toast('Varyasyon havuza eklendi')}
+  else if(a=='crejo'){cand[b.dataset.q].rej=true;render()}
+  else if(a=='crejx'){cand[b.dataset.q].rej=false;render()}
+  else if(a=='crej'){logRej(cand[b.dataset.q].q,b.dataset.r);delete cand[b.dataset.q];render();save();toast('Gerekçe kaydedildi')}
+  else if(a=='del'){const i=S.pool.findIndex(x=>x.id==b.dataset.q);if(i<0)return;lastDel={q:S.pool[i],i};S.pool.splice(i,1);B.slots.forEach(x=>{if(x.qid==lastDel.q.id){x.qid=null;x.st='empty'}});render();save();toast('Soru silindi',true)}
+  else if(a=='undo'&&lastDel){S.pool.splice(lastDel.i,0,lastDel.q);B.slots.forEach(x=>{if(x.st=='empty'&&!x.qid&&x.k==lastDel.q.k&&x.d==lastDel.q.d&&lastDel.q.g==B.g&&!inUse().has(lastDel.q.id)){x.qid=lastDel.q.id;x.st='ok'}});lastDel=null;$('#toast').hidden=true;render();save()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,B=S.b;
+  if(t.dataset.row!=null){B.rows[+t.dataset.row][t.dataset.key]=Math.max(0,Math.min(10,parseInt(t.value)||0));B.auto=false;render();save();const n=document.getElementById(t.id);if(n)n.focus()}
+  else if(t.id=='bg'){B.g=+t.value;const ks=CAT[B.g].flatMap(x=>x[1]);B.rows=B.rows.filter(r=>ks.includes(r.k));if(!B.rows.length)B.rows=CAT[B.g][1][1].slice(0,3).map(k=>({k,e:0,m:0,h:0}));B.cls=B.g+'/'+(B.cls.split('/')[1]||'A');B.auto=true;autoDist();B.slots=[];render();save()}
+  else if(t.id=='bschool'){B.school=t.value.trim()||'İlkokul';render();save()}
+  else if(t.id=='bcls'){B.cls=t.value.trim()||'A';render();save()}
+  else if(t.id=='bpool'){B.usePool=t.checked;save()}
+  else if(t.id=='bkey'){B.key=t.checked;save()}
+  else if(t.id=='fg'){F.g=t.value;F.k='';render()}
+  else if(t.id=='fk'){F.k=t.value;render()}
+  else if(t.id=='fd'){F.d=t.value;render()}
+  else if(t.id=='ag'){F.ag=t.value;F.ak='';render()}
+  else if(t.id=='ak'){F.ak=t.value}
+  else if(t.id=='ad'){F.ad=t.value}
+});
+let fsT=null;
+document.addEventListener('input',e=>{if(e.target.id=='fs'){clearTimeout(fsT);const v=e.target.value;fsT=setTimeout(()=>{F.s=v;render();const n=$('#fs');if(n){n.focus();n.setSelectionRange(v.length,v.length)}},250)}});
+document.addEventListener('submit',e=>{
+  if(e.target.id!='addf')return;e.preventDefault();
+  const g=+$('#ag').value,k=$('#ak').value,d=+$('#ad').value,stem=$('#astem').value.trim();
+  const opts=$('#aopts').value.split('\n').map(x=>x.trim()).filter(Boolean),ans=+$('#aans').value,at=$('#aat').value.trim();
+  if(!stem){toast('Soru kökü boş olamaz');return}
+  if(opts.length==1){toast('En az iki seçenek yazın ya da seçenekleri boş bırakın');return}
+  if(opts.length>=2&&ans>=opts.length){toast('Doğru seçenek, yazılan seçeneklerden biri olmalı');return}
+  S.pool.push({id:uid(),g,t:temaOf(g,k),k,d,stem,opts,ans:opts.length?ans:-1,at,why:'',src:'ogretmen',ts:Date.now()});
+  F.add=false;F.g=String(g);F.k='';render();save();toast('Soru havuza eklendi');
+});
+window.addEventListener('hashchange',render);
+render();setSync('Bu tarayıcıda saklanıyor');
+
+/* ---------- capabilities ---------- */
+(async()=>{
+  const cl=window.claude;
+  if(!cl||!cl.use){aiState='off';render();return}
+  const safe=p=>Promise.resolve(p).catch(()=>null);
+  const [db,user,sp,d]=await Promise.all([safe(cl.use('db')),safe(cl.use('user')),safe(cl.use('sample')),safe(cl.use('downloads'))]);
+  sample=sp;aiState=sp?'on':'off';dl=d;
+  if(db&&user){
+    const id=await safe(user.id());
+    if(id){
+      try{
+        docRef=db.doc('data/users/'+id+'/state');
+        const tm=setTimeout(()=>setSync('Kayıtlara henüz ulaşılamadı'),10000);
+        const snap=await docRef.get();clearTimeout(tm);
+        if(snap.exists){S=normalize(JSON.parse(JSON.stringify(snap.data())));setSync('Hesabınızdaki kayıtlar yüklendi')}
+        else{setSync('Hesabınıza kaydedilecek');save()}
+      }catch(e){docRef=null;setSync('Hesap kaydına ulaşılamadı; bu tarayıcıda saklanıyor')}
+    }
+  }
+  render();
+})();
+}
+</script>
+</body>
+</html>
